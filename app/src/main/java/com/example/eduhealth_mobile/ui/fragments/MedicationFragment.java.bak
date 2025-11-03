@@ -1,0 +1,175 @@
+package com.example.eduhealth_mobile.ui.fragments;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.example.eduhealth_mobile.databinding.FragmentMedicationBinding;
+import com.example.eduhealth_mobile.models.MedicalSent;
+import com.example.eduhealth_mobile.ui.adapters.MedicalSentAdapter;
+import com.example.eduhealth_mobile.viewmodel.MedicalSentViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+
+/**
+ * Fragment for Medical Sent (Medication Delivery) feature
+ */
+public class MedicationFragment extends Fragment {
+    private FragmentMedicationBinding binding;
+    private MedicalSentViewModel viewModel;
+    private MedicalSentAdapter adapter;
+    private List<MedicalSent> medicalSents = new ArrayList<>();
+    private Uri selectedImageUri;
+
+    private final ActivityResultLauncher<Intent> imagePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    selectedImageUri = result.getData().getData();
+                    // Handle image selected
+                }
+            }
+    );
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        binding = FragmentMedicationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        
+        setupViewModel();
+        setupRecyclerView();
+        setupSwipeRefresh();
+        setupFab();
+        observeData();
+        loadData();
+    }
+
+    private void setupViewModel() {
+        viewModel = new ViewModelProvider(this).get(MedicalSentViewModel.class);
+    }
+
+    private void setupRecyclerView() {
+        adapter = new MedicalSentAdapter(medicalSents, 
+            // On item click
+            medicalSent -> showMedicalSentDetails(medicalSent),
+            // On edit click
+            medicalSent -> editMedicalSent(medicalSent),
+            // On delete click
+            medicalSent -> deleteMedicalSent(medicalSent)
+        );
+        
+        binding.recyclerViewMedication.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.recyclerViewMedication.setAdapter(adapter);
+    }
+
+    private void setupSwipeRefresh() {
+        binding.swipeRefreshMedication.setOnRefreshListener(this::loadData);
+    }
+
+    private void setupFab() {
+        binding.fabAddMedication.setOnClickListener(v -> showCreateDialog());
+    }
+
+    private void observeData() {
+        viewModel.getMedicalSentsByGuardian().observe(getViewLifecycleOwner(), medicalSentsList -> {
+            binding.swipeRefreshMedication.setRefreshing(false);
+            
+            if (medicalSentsList != null && !medicalSentsList.isEmpty()) {
+                medicalSents.clear();
+                medicalSents.addAll(medicalSentsList);
+                adapter.notifyDataSetChanged();
+                
+                binding.recyclerViewMedication.setVisibility(View.VISIBLE);
+                binding.emptyView.setVisibility(View.GONE);
+            } else {
+                binding.recyclerViewMedication.setVisibility(View.GONE);
+                binding.emptyView.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    private void loadData() {
+        binding.swipeRefreshMedication.setRefreshing(true);
+        viewModel.getMedicalSentsByGuardian();
+    }
+
+    private void showCreateDialog() {
+        // Show dialog to create new medication delivery request
+        CreateMedicationBottomSheet bottomSheet = CreateMedicationBottomSheet.newInstance();
+        bottomSheet.setOnMedicationCreatedListener(() -> loadData());
+        bottomSheet.show(getParentFragmentManager(), "create_medication");
+    }
+
+    private void showMedicalSentDetails(MedicalSent medicalSent) {
+        // Show details in a bottom sheet
+        MedicationDetailsBottomSheet bottomSheet = MedicationDetailsBottomSheet.newInstance(medicalSent);
+        bottomSheet.show(getParentFragmentManager(), "medication_details");
+    }
+
+    private void editMedicalSent(MedicalSent medicalSent) {
+        // Can only edit if status is not "given"
+        if ("given".equalsIgnoreCase(medicalSent.getStatus())) {
+            Toast.makeText(requireContext(), "Không thể chỉnh sửa yêu cầu đã giao", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        EditMedicationBottomSheet bottomSheet = EditMedicationBottomSheet.newInstance(medicalSent);
+        bottomSheet.setOnMedicationUpdatedListener(() -> loadData());
+        bottomSheet.show(getParentFragmentManager(), "edit_medication");
+    }
+
+    private void deleteMedicalSent(MedicalSent medicalSent) {
+        // Can only delete if status is not "given"
+        if ("given".equalsIgnoreCase(medicalSent.getStatus())) {
+            Toast.makeText(requireContext(), "Không thể xóa yêu cầu đã giao", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        // Show confirmation dialog
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle("Xác nhận xóa")
+            .setMessage("Bạn có chắc chắn muốn xóa yêu cầu gửi thuốc này?")
+            .setPositiveButton("Xóa", (dialog, which) -> {
+                viewModel.deleteMedicalSent(medicalSent.getId()).observe(getViewLifecycleOwner(), success -> {
+                    if (success != null && success) {
+                        Toast.makeText(requireContext(), "Xóa thành công", Toast.LENGTH_SHORT).show();
+                        loadData();
+                    } else {
+                        Toast.makeText(requireContext(), "Xóa thất bại", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            })
+            .setNegativeButton("Hủy", null)
+            .show();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+}
