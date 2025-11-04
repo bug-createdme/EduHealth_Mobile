@@ -22,14 +22,12 @@ import java.util.Date;
 import java.util.Locale;
 
 public class EventDetailBottomSheet extends BottomSheetDialogFragment {
-    private static final String ARG_EVENT = "event";
-
     private MedicalEvent event;
 
     public static EventDetailBottomSheet newInstance(MedicalEvent event) {
         EventDetailBottomSheet fragment = new EventDetailBottomSheet();
         Bundle args = new Bundle();
-        args.putString(ARG_EVENT, new Gson().toJson(event));
+        args.putString("event", new Gson().toJson(event));
         fragment.setArguments(args);
         return fragment;
     }
@@ -46,7 +44,7 @@ public class EventDetailBottomSheet extends BottomSheetDialogFragment {
         super.onViewCreated(view, savedInstanceState);
         
         if (getArguments() != null) {
-            String json = getArguments().getString(ARG_EVENT);
+            String json = getArguments().getString("event");
             event = new Gson().fromJson(json, MedicalEvent.class);
         }
 

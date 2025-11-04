@@ -18,7 +18,9 @@
     <!-- Bottom Navigation -->
     <string name="nav_home">Trang chủ</string>
     <string name="nav_children">Con em</string>
+    <string name="nav_checkup">Khám sức khỏe</string>
     <string name="nav_vaccine">Tiêm chủng</string>
+    <string name="nav_medication">Gửi thuốc</string>
     <string name="nav_profile">Hồ sơ</string>
     
     <!-- Children Screen -->
@@ -110,7 +112,9 @@
     <!-- Menu Items -->
     <string name="menu_home">Trang chủ</string>
     <string name="menu_children">Con em</string>
+    <string name="menu_checkup">Khám sức khỏe</string>
     <string name="menu_vaccine">Tiêm chủng</string>
+    <string name="menu_medication">Gửi thuốc</string>
     <string name="menu_profile">Hồ sơ</string>
     
     <!-- Vaccine Status -->

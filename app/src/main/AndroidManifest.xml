@@ -35,6 +35,20 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
+        <!-- Profile Activity (opened from toolbar) -->
+        <activity
+            android:name=".ui.activities.ProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".ui.activities.GuardianDashboardActivity" />
+
+        <!-- Notifications Activity -->
+        <activity
+            android:name=".ui.activities.NotificationsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".ui.activities.GuardianDashboardActivity" />
+
     </application>
 
 </manifest>

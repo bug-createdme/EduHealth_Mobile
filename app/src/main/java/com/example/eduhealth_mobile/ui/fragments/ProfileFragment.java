@@ -88,6 +88,10 @@ public class ProfileFragment extends Fragment {
         binding.emailEditText.setText(user.getEmail() != null ? user.getEmail() : "");
         binding.phoneEditText.setText(user.getPhone() != null ? user.getPhone() : "");
         binding.addressEditText.setText(user.getAddress() != null ? user.getAddress() : "");
+        
+        // Update header info
+        binding.profileNameText.setText(user.getFullname() != null ? user.getFullname() : "Phụ huynh");
+        binding.profileEmailText.setText(user.getEmail() != null ? user.getEmail() : "");
     }
 
     private void setupListeners() {

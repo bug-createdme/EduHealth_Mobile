@@ -9,11 +9,15 @@
         android:icon="@android:drawable/ic_menu_myplaces"
         android:title="@string/nav_children"/>
     <item
+        android:id="@+id/nav_checkup"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/nav_checkup"/>
+    <item
         android:id="@+id/nav_vaccine"
         android:icon="@android:drawable/ic_menu_add"
         android:title="@string/nav_vaccine"/>
     <item
-        android:id="@+id/nav_profile"
-        android:icon="@android:drawable/ic_menu_info_details"
-        android:title="@string/nav_profile"/>
+        android:id="@+id/nav_medication"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="@string/nav_medication"/>
 </menu>

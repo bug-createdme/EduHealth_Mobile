@@ -24,15 +24,13 @@ import java.util.Date;
 import java.util.Locale;
 
 public class HealthCheckDetailDialog extends DialogFragment {
-    private static final String ARG_HEALTH_CHECK = "health_check";
-
     private HealthCheckViewModel viewModel;
     private HealthCheckResult healthCheck;
 
     public static HealthCheckDetailDialog newInstance(HealthCheckResult healthCheck) {
         HealthCheckDetailDialog fragment = new HealthCheckDetailDialog();
         Bundle args = new Bundle();
-        args.putString(ARG_HEALTH_CHECK, new Gson().toJson(healthCheck));
+        args.putString("health_check", new Gson().toJson(healthCheck));
         fragment.setArguments(args);
         return fragment;
     }
@@ -44,7 +42,7 @@ public class HealthCheckDetailDialog extends DialogFragment {
                 .inflate(R.layout.dialog_health_check_detail, null);
 
         if (getArguments() != null) {
-            String json = getArguments().getString(ARG_HEALTH_CHECK);
+            String json = getArguments().getString("health_check");
             healthCheck = new Gson().fromJson(json, HealthCheckResult.class);
         }
 

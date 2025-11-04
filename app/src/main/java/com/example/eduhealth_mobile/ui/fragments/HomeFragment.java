@@ -4,23 +4,17 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.eduhealth_mobile.R;
 import com.example.eduhealth_mobile.databinding.FragmentHomeBinding;
 import com.example.eduhealth_mobile.models.GuardianVaccineResponse;
-import com.example.eduhealth_mobile.models.Notification;
-import com.example.eduhealth_mobile.ui.adapters.NotificationAdapter;
 import com.example.eduhealth_mobile.utils.PreferencesHelper;
 import com.example.eduhealth_mobile.viewmodel.GuardianDashboardViewModel;
-
-import java.util.List;
 
 /**
  * Home Fragment - Dashboard overview
@@ -28,7 +22,6 @@ import java.util.List;
 public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
     private GuardianDashboardViewModel viewModel;
-    private NotificationAdapter notificationAdapter;
     private PreferencesHelper preferencesHelper;
 
     @Nullable
@@ -46,7 +39,6 @@ public class HomeFragment extends Fragment {
         viewModel = new ViewModelProvider(requireActivity()).get(GuardianDashboardViewModel.class);
 
         setupUI();
-        setupRecyclerView();
         loadData();
     }
 
@@ -58,31 +50,11 @@ public class HomeFragment extends Fragment {
         }
 
         // SwipeRefresh
-    binding.swipeRefreshLayout.setOnRefreshListener(this::loadData);
-    }
-
-    private void setupRecyclerView() {
-        notificationAdapter = new NotificationAdapter();
-        binding.notificationsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        binding.notificationsRecyclerView.setAdapter(notificationAdapter);
-
-        notificationAdapter.setClickListener(notification -> {
-            // If unread, mark as read when tapped, then refresh list
-            if (!notification.isRead()) {
-                java.util.List<Integer> ids = java.util.Collections.singletonList(notification.getNotiId());
-                viewModel.markNotificationsAsRead(ids).observe(getViewLifecycleOwner(), success -> {
-                    if (Boolean.TRUE.equals(success)) {
-                        loadData();
-                    } else {
-                        Toast.makeText(requireContext(), R.string.error_mark_notifications, Toast.LENGTH_SHORT).show();
-                    }
-                });
-            }
-        });
+        binding.swipeRefreshLayout.setOnRefreshListener(this::loadData);
     }
 
     private void loadData() {
-    binding.swipeRefreshLayout.setRefreshing(true);
+        binding.swipeRefreshLayout.setRefreshing(true);
 
         // Load students count
         viewModel.getStudents().observe(getViewLifecycleOwner(), students -> {
@@ -96,10 +68,7 @@ public class HomeFragment extends Fragment {
         // Load vaccine statistics
         viewModel.getVaccines().observe(getViewLifecycleOwner(), this::handleVaccineResponse);
 
-        // Load notifications
-        viewModel.getNotifications().observe(getViewLifecycleOwner(), this::handleNotifications);
-
-    binding.swipeRefreshLayout.setRefreshing(false);
+        binding.swipeRefreshLayout.setRefreshing(false);
     }
 
     private void handleVaccineResponse(GuardianVaccineResponse response) {
@@ -111,18 +80,6 @@ public class HomeFragment extends Fragment {
         } else {
             binding.totalVaccinesTextView.setText("0");
             binding.pendingVaccinesTextView.setText("0");
-            // no-op
-        }
-    }
-
-    private void handleNotifications(List<Notification> notifications) {
-        if (notifications != null && !notifications.isEmpty()) {
-            notificationAdapter.setNotifications(notifications);
-            binding.notificationsRecyclerView.setVisibility(View.VISIBLE);
-            binding.emptyStateLayout.setVisibility(View.GONE);
-        } else {
-            binding.notificationsRecyclerView.setVisibility(View.GONE);
-            binding.emptyStateLayout.setVisibility(View.VISIBLE);
         }
     }
 
