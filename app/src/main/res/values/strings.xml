@@ -24,6 +24,7 @@
     <!-- Children Screen -->
     <string name="children_title">Danh sách con em</string>
     <string name="no_children">Chưa có thông tin con em</string>
+    <string name="children_subtitle">Quản lý thông tin trẻ</string>
     <string name="class_label">Lớp:</string>
     <string name="age_label">Tuổi:</string>
     <string name="height_label">Chiều cao:</string>
@@ -58,6 +59,11 @@
     
     <!-- Health Records -->
     <string name="health_records_title">Hồ sơ sức khỏe</string>
+
+    <!-- Checkup / Medication titles -->
+    <string name="checkup_title">Khám sức khỏe</string>
+    <string name="medication_title">Yêu cầu gửi thuốc</string>
+    <string name="medication_subtitle">Gửi yêu cầu thuốc cho con</string>
     <string name="health_check_history">Lịch sử khám</string>
     <string name="no_health_records">Chưa có lịch sử khám</string>
     <string name="view_detail">Xem chi tiết</string>

@@ -6,7 +6,9 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_normal"
     app:cardCornerRadius="@dimen/card_corner_radius"
-    app:cardElevation="@dimen/card_elevation">
+    app:cardElevation="@dimen/card_elevation"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/gray_light">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,12 +26,13 @@
 
             <ImageView
                 android:id="@+id/avatarImageView"
-                android:layout_width="@dimen/avatar_size_normal"
-                android:layout_height="@dimen/avatar_size_normal"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/logo"
                 android:contentDescription="Avatar"
-                android:background="@color/primary_light"
-                android:padding="@dimen/spacing_small"/>
+                android:scaleType="centerCrop"
+                android:background="@drawable/circle_avatar"
+                android:padding="6dp" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -43,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tên con"
-                    android:textSize="@dimen/text_size_title"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"/>
 
@@ -52,10 +55,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Lớp: 1A"
-                    android:textSize="@dimen/text_size_body"
+                    android:textSize="14sp"
                     android:textColor="@color/text_secondary"
-                    android:layout_marginTop="@dimen/spacing_tiny"/>
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/ic_menu_more"
+                android:tint="@color/text_secondary"
+                android:contentDescription="More"/>
         </LinearLayout>
 
         <View
@@ -80,7 +90,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/height_label"
-                    android:textSize="@dimen/text_size_caption"
+                    android:textSize="12sp"
                     android:textColor="@color/text_secondary"/>
 
                 <TextView
@@ -88,10 +98,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="120 cm"
-                    android:textSize="@dimen/text_size_body"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"
-                    android:layout_marginTop="@dimen/spacing_tiny"/>
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
 
             <LinearLayout
@@ -104,7 +114,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/weight_label"
-                    android:textSize="@dimen/text_size_caption"
+                    android:textSize="12sp"
                     android:textColor="@color/text_secondary"/>
 
                 <TextView
@@ -112,10 +122,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="25 kg"
-                    android:textSize="@dimen/text_size_body"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"
-                    android:layout_marginTop="@dimen/spacing_tiny"/>
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
 
             <LinearLayout
@@ -128,7 +138,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/age_label"
-                    android:textSize="@dimen/text_size_caption"
+                    android:textSize="12sp"
                     android:textColor="@color/text_secondary"/>
 
                 <TextView
@@ -136,10 +146,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="7 tuổi"
-                    android:textSize="@dimen/text_size_body"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"
-                    android:layout_marginTop="@dimen/spacing_tiny"/>
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -148,23 +158,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="@dimen/spacing_small">
+            android:layout_marginTop="@dimen/spacing_small"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/bloodTypeTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Nhóm máu: A+"
-                android:textSize="@dimen/text_size_body"
-                android:textColor="@color/text_secondary"
-                android:layout_marginEnd="@dimen/spacing_normal"/>
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"/>
 
             <TextView
                 android:id="@+id/genderTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Nam"
-                android:textSize="@dimen/text_size_body"
+                android:textSize="14sp"
                 android:textColor="@color/text_secondary"/>
         </LinearLayout>
 

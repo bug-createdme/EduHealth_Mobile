@@ -8,19 +8,43 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:paddingTop="@dimen/spacing_normal">
+
+        <!-- Top header to match style -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_normal"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation"
+            app:cardBackgroundColor="@color/card_purple_light"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/spacing_normal"
+                android:text="@string/checkup_title"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_title" />
+
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Recycler View for Students List -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewCheckup"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
             android:clipToPadding="false"
             android:padding="16dp"
+            app:layout_constraintTop_toBottomOf="@id/cardHeader"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <!-- Empty View -->
         <LinearLayout
@@ -30,17 +54,17 @@
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/cardHeader"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chưa có học sinh nào"
                 android:textSize="16sp"
-                android:textColor="?android:attr/textColorSecondary" />
+                android:textColor="@color/text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -48,7 +72,7 @@
                 android:layout_marginTop="8dp"
                 android:text="Thêm con ở tab Con cái để xem thông tin khám"
                 android:textSize="14sp"
-                android:textColor="?android:attr/textColorTertiary" />
+                android:textColor="@color/text_secondary" />
 
         </LinearLayout>
 

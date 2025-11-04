@@ -9,7 +9,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="@dimen/spacing_normal">
 
         <!-- Header Card -->
         <com.google.android.material.card.MaterialCardView
@@ -18,7 +19,7 @@
             android:layout_margin="@dimen/spacing_normal"
             app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="@dimen/card_elevation"
-            app:cardBackgroundColor="@color/success_light">
+            app:cardBackgroundColor="@color/card_purple_light">
 
             <LinearLayout
                 android:layout_width="match_parent"

@@ -15,7 +15,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_normal">
+            android:padding="@dimen/spacing_large"
+            android:paddingTop="@dimen/spacing_large">
 
             <!-- Welcome Card -->
             <com.google.android.material.card.MaterialCardView
