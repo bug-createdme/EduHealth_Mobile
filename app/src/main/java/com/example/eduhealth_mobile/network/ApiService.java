@@ -11,14 +11,8 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.*;
 
-/**
- * API Service interface - định nghĩa tất cả endpoints
- * Tương ứng với các API mà FE web đã sử dụng
- */
 public interface ApiService {
 
-        // Base URL is configured in Retrofit via ApiClient (Constants.BASE_URL)
-        // Keeping this constant for reference only
         String BASE_URL = "http://10.0.2.2:3333/api/v1/";
 
     // ==================== AUTH APIS ====================

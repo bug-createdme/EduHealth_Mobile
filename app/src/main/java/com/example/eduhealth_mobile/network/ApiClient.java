@@ -14,10 +14,6 @@ import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-/**
- * API Client singleton - quản lý Retrofit instance
- * Tự động thêm token vào mọi request qua AuthInterceptor
- */
 public class ApiClient {
     private static final String TAG = "ApiClient";
     private static ApiClient instance;

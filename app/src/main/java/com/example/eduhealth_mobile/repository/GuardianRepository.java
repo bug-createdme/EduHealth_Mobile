@@ -20,9 +20,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Repository for Guardian-related operations
- */
 public class GuardianRepository {
     private static final String TAG = "GuardianRepository";
     private final ApiService apiService;

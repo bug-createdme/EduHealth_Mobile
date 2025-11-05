@@ -11,9 +11,7 @@ import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
 
-/**
- * Auth Interceptor để tự động thêm Authorization header vào mọi request
- */
+
 public class AuthInterceptor implements Interceptor {
     private final PreferencesHelper preferencesHelper;
 

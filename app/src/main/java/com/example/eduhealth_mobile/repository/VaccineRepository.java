@@ -15,9 +15,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Repository for Vaccine operations
- */
 public class VaccineRepository {
     private static final String TAG = "VaccineRepository";
     private final ApiService apiService;
@@ -28,9 +25,7 @@ public class VaccineRepository {
         this.preferencesHelper = new PreferencesHelper(context);
     }
 
-    /**
-     * Get vaccines by guardian
-     */
+
     public LiveData<GuardianVaccineResponse> getVaccinesByGuardian() {
         MutableLiveData<GuardianVaccineResponse> result = new MutableLiveData<>();
         
@@ -65,11 +60,6 @@ public class VaccineRepository {
         return result;
     }
 
-    /**
-     * Confirm vaccine (approve or reject)
-     * @param vaccineId ID of the vaccine
-     * @param approved true to approve, false to reject
-     */
     public LiveData<Boolean> confirmVaccine(int vaccineId, boolean approved) {
         MutableLiveData<Boolean> result = new MutableLiveData<>();
         

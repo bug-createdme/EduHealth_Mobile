@@ -20,9 +20,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Repository for authentication operations
- */
+
 public class AuthRepository {
     private static final String TAG = "AuthRepository";
     private final ApiService apiService;
